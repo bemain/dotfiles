@@ -1,12 +1,11 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
-disable-model-invocation: true
+description: "Turn the alignment conversation into a spec and publish it as the parent issue on the project's GitHub tracker: no interview, just synthesis of what you've already discussed. Use after the user approves planning large work, or when the user asks for a spec."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+The repository's `AGENTS.md` names the tracker and its labels. If it has no GitHub workflow section, or the labels are missing, do the repository setup described in the `github-workflow` context pack (`rig context get github-workflow`) first.
 
 ## Process
 
@@ -30,15 +29,13 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+A numbered list of user stories covering every distinct behaviour of the feature. Each user story should be in the format of:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
 <user-story-example>
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
-
-This list of user stories should be extremely extensive and cover all aspects of the feature.
 
 ## Implementation Decisions
 

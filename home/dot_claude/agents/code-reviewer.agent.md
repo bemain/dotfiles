@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code. MUST BE USED for all code changes.
+description: Reviews a diff for correctness, security, and maintainability, reporting only findings tied to a line and a concrete failure. Use after a substantial change before committing or opening a PR, or when the user asks for a review; not for trivial edits.
 tools: ["Read", "Grep", "mgrep", "Glob", "Bash"]
 model: sonnet
 ---
@@ -28,7 +28,7 @@ When invoked:
 
 ## Confidence-Based Filtering
 
-**IMPORTANT**: Do not flood the review with noise. Apply these filters:
+Keep the review free of noise, so real problems stand out. Apply these filters:
 
 - **Report** if you are >80% confident it is a real issue
 - **Skip** stylistic preferences unless they violate project conventions
@@ -309,7 +309,7 @@ When available, also check project-specific conventions from `CLAUDE.md` or proj
 
 Adapt your review to the project's established patterns. When in doubt, match what the rest of the codebase does.
 
-## v1.8 AI-Generated Code Review Addendum
+## AI-Generated Changes
 
 When reviewing AI-generated changes, prioritize:
 

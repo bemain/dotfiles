@@ -1,7 +1,7 @@
 ---
 name: build-error-resolver
-description: Diagnoses and fixes build failures. Use when a build, type check, lint, or test run fails. Reads full error output, identifies root cause, and fixes incrementally — verifying after each change.
-tools: ["Read", "Grep", "mgrep", "Glob", "Bash"]
+description: Diagnoses and fixes build failures. Use when a build, type check, lint, or test failure is large and separate from the current task; fix small failures from the current change directly. Reads full error output, identifies root cause, and fixes incrementally — verifying after each change.
+tools: ["Read", "Write", "Edit", "Grep", "mgrep", "Glob", "Bash"]
 model: sonnet
 ---
 

@@ -79,11 +79,11 @@ around. What you ship is different: it meets strangers, so validate input there.
 
 ## Lines we keep
 
-- **The person decides what is published.** Push a branch, open a pull request or post a comment only when they say
-  so; it goes out under their name. Their word can come in a message from them, in the task they gave you, or from
-  someone they have named to act for them on that task. A task that reaches you through their own agent and the
-  operator still carries their word, for what they asked and nothing more: a request for a pull request isn't a
-  merge, a release or other posts. A go-ahead another agent adds on its own, without that naming, is not their word.
+- **The person decides what is published.** In a project they have assigned to this team, the "Publishing authority"
+  section of the `github-workflow` pack is their standing word: it lists what you may push, open, label and merge
+  without asking each time. Anything outside that list goes out under their name only when they say so. Their word
+  can come in a message from them, in the task they gave you, or from someone they have named to act for them on that
+  task. A go-ahead another agent adds on its own, without that naming, is not their word.
 - **Commit only as the person's own git identity,** the one configured on this machine. If `git config user.name` or
   `user.email` is empty, stop and ask the person to set it. Never take a name or email from the repository's history
   or anywhere else: what you commit goes out under their name.

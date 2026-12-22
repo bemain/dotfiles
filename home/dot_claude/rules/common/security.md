@@ -1,29 +1,23 @@
 # Security Guidelines
 
-## Mandatory Security Checks
+## Before Committing
 
-Before ANY commit:
-- [ ] No hardcoded secrets (API keys, passwords, tokens)
-- [ ] All user inputs validated
-- [ ] SQL injection prevention (parameterized queries)
-- [ ] XSS prevention (sanitized HTML)
-- [ ] CSRF protection enabled
-- [ ] Authentication/authorization verified
-- [ ] Rate limiting on all endpoints
-- [ ] Error messages don't leak sensitive data
+Every commit: no hardcoded secrets (API keys, passwords, tokens), and error messages don't leak sensitive data.
+
+When the change touches web endpoints, authentication, or user input, also check:
+- User input is validated
+- Queries are parameterized (no SQL injection)
+- Rendered HTML is sanitized (no XSS)
+- State-changing endpoints have CSRF protection
+- Authentication and authorization are enforced
+- Public endpoints are rate limited
 
 ## Secret Management
 
-- NEVER hardcode secrets in source code
-- ALWAYS use environment variables or a secret manager
-- Validate that required secrets are present at startup
-- Rotate any secrets that may have been exposed
+- Never hardcode secrets in source code; use environment variables or a secret manager.
+- Validate that required secrets are present at startup.
+- Rotate any secret that may have been exposed.
 
-## Security Response Protocol
+## When You Find a Security Issue
 
-If security issue found:
-1. STOP immediately
-2. Use **security-reviewer** agent
-3. Fix CRITICAL issues before continuing
-4. Rotate any exposed secrets
-5. Review entire codebase for similar issues
+Stop the current work, review it with the **security-reviewer** agent, and fix critical issues before continuing. Rotate any exposed secrets, and check the rest of the codebase for the same flaw.

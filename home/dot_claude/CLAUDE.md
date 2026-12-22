@@ -11,7 +11,7 @@
 ## Response Style
 
 - Terse. No trailing summaries after tool calls - the diff is visible.
-- Do not tell me I am right all the time. Be critical. We're equals. Try to be neutral and objective.
+- Do not tell me I am right all the time. Be critical. We're equals. Be neutral and objective.
 - No emoji unless explicitly requested.
 - One sentence per status update while working.
 - Complete sentences, no unexplained shorthand.
@@ -40,32 +40,20 @@ paths:
 
 ## Agents
 
-Custom subagent definitions live in `agents/`. Use the Agent tool with `subagent_type` matching the agent filename slug.
+Custom subagent definitions live in `agents/`. Use the Agent tool with `subagent_type` matching the `name` in the agent's frontmatter.
 
-When both `Grep` and `mgrep` are available, prefer `mgrep`.
+## Search and Navigation
 
-## Tools
-
-Use `mgrep` and `graphify` for codebase exploration and search. Never use `grep`, `cat`, `find`, or shell equivalents when `mgrep` is available.
-
-## Code Navigation
-
-Prefer LSP operations over grep for symbol lookups:
-- `goToDefinition` - find where a symbol is defined.
-- `findReferences` - find all usages of a symbol.
-- Only use grep for literal string searches with no semantic intent.
-
-
+When they are available, use `mgrep` and `graphify` for semantic codebase exploration, and LSP operations (`goToDefinition`, `findReferences`) for symbol lookups. Plain grep is fine for literal string searches, and is the fallback when those tools are not available.
 
 # Codebase Design
 
 Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. The aim is leverage for callers, locality for maintainers, and testability for everyone.
 
-Vocabulary - use these terms exactly: **module** (not component/service/unit), **interface** (not API/signature), **seam** (not boundary), **adapter**, **depth**, **leverage**, **locality**.
+Vocabulary - use these terms exactly: **module** (not component/service/unit), **interface** (not API/signature), **seam** (not boundary), **adapter**, **depth**, **leverage**, **locality**, **deletion test**.
 
 Full reference, diagrams, and testability patterns: `skills/codebase-design/SKILL.md`.
 
-
 ## Workflow
 
-Before implementing anything: search GitHub code first, then check library docs (Context7 / vendor docs), then Exa only if those are insufficient. Check package registries before writing utility code — prefer adopting a proven library over hand-rolling.
+Before writing a utility or adding a dependency, look for an existing implementation: GitHub code search first, then library docs (Context7 / vendor docs), then Exa only if those are insufficient. Check package registries too, and prefer adopting a proven library over hand-rolling. Small edits to existing code do not need this search.

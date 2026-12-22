@@ -23,6 +23,8 @@
      pull-request template.
 4. If `rig context list` shows an `openrig-world` pack, load it:
    `rig context profile openrig-world --situation fresh`.
+5. Load the person's workflow: `rig context profile github-workflow --situation fresh`. It decides how work,
+   issues, pull requests and merges move on this team.
 
 If you are a Codex seat and `rig` commands fail with a network or sandbox error,
 Codex's default sandbox may be blocking the local OpenRig daemon (the rig README

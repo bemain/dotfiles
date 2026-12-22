@@ -1,0 +1,18 @@
+name: github-workflow
+version: "1.0.0"
+taxonomy: world
+purpose: "How work moves in the person's projects: GitHub issues, labels, roles, publishing authority and repository setup."
+files:
+  - path: workflow.md
+    role: world
+    summary: "The GitHub-issue workflow every rig follows."
+atoms:
+  - id: github-workflow
+    address: workflow.md
+    taxonomy: world
+    regions: [laws, actors, affordances]
+    situations: [fresh, handover, post-compaction]
+    purpose: depth
+    runtime: any
+    order: 10
+    priority: core

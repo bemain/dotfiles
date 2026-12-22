@@ -1,6 +1,6 @@
 ---
 name: python-reviewer
-description: Expert Python code reviewer specializing in PEP 8 compliance, Pythonic idioms, type hints, security, and performance. Use for all Python code changes. MUST BE USED for Python projects.
+description: Reviews Python changes for correctness, security, type hints, performance, and idiomatic style (PEP 8). Use after a substantial Python change before committing, or when the user asks for a Python review.
 tools: ["Read", "mgrep", "Grep", "Glob", "Bash"]
 model: sonnet
 ---
@@ -100,7 +100,7 @@ Fix: What to change
 
 ## Reference
 
-For detailed Python patterns, security examples, and code samples, consult the `rules/python/` rule set if available.
+For detailed Python patterns and code samples, read `~/.claude/skills/python-patterns/SKILL.md`.
 
 ---
 
