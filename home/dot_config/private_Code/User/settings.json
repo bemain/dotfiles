@@ -83,4 +83,6 @@
     "editor.bracketPairColorization.enabled": false,
     "workbench.secondarySideBar.showLabels": false,
     "githubPullRequests.pushBranch": "always",
+    "claudeCode.hideOnboarding": true,
+    "claudeCode.newLook": true,
 }
