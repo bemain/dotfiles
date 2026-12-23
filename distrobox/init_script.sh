@@ -21,6 +21,9 @@ sudo dnf install -y \
     "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" \
     "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
 
+# Fedora's ffmpeg-free lacks the x264 and x265 encoders.
+sudo dnf swap -y --allowerasing ffmpeg-free ffmpeg
+
 # VS Code
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
 sudo tee /etc/yum.repos.d/vscode.repo > /dev/null <<'REPO'
@@ -35,9 +38,14 @@ gpgkey=https://packages.microsoft.com/keys/microsoft.asc
 REPO
 
 # chezmoi, so the cz alias also works inside the container
-sudo dnf copr enable -y lihaohong/chezmoi
-
 sudo dnf install -y code chezmoi
+
+# Java 21 from Temurin: Fedora no longer packages OpenJDK 21, and projects on
+# Gradle 8.12 cannot run on Java 25.
+sudo dnf install -y adoptium-temurin-java-repository
+sudo dnf install -y --enablerepo='*adoptium*' temurin-21-jdk
+
+sudo npm install -g firebase-tools
 
 # Latest stable Flutter, extracted to /usr/local/flutter
 FLUTTER_BASE_URL="https://storage.googleapis.com/flutter_infra_release/releases"
