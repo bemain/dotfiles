@@ -4,7 +4,6 @@ FROM registry.fedoraproject.org/fedora:latest
 
 ARG USER_NAME=agardh
 ARG USER_UID=1000
-ARG CLAUDE_CODE_VERSION=2.1.353
 ARG OPENRIG_VERSION=0.7.16
 ARG HERDR_VERSION=0.9.5
 ARG FLUTTER_VERSION=3.50.1
@@ -31,7 +30,7 @@ RUN useradd --uid "${USER_UID}" --home-dir "/var/home/${USER_NAME}" --no-create-
     && echo "${USER_NAME} ALL=(ALL) NOPASSWD: ALL" > "/etc/sudoers.d/${USER_NAME}" \
     && chmod 0440 "/etc/sudoers.d/${USER_NAME}"
 
-RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" "@openrig/cli@${OPENRIG_VERSION}" \
+RUN npm install -g "@openrig/cli@${OPENRIG_VERSION}" \
     && npm cache clean --force
 
 RUN curl -fsSLo /usr/local/bin/herdr \
@@ -75,9 +74,20 @@ USER ${USER_NAME}
 # A scratch HOME: the real home is the agents-home volume, which hides anything written here.
 RUN export HOME=/tmp/flutter-build-home && flutter precache --linux --android >/dev/null \
     && flutter --version >/dev/null && rm -rf /tmp/flutter-build-home
+
+# Last of the installs, so a new version reuses every layer above. `agents update` overrides the pin.
+ARG CLAUDE_CODE_VERSION=2.1.357
+USER root
+RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+    && npm cache clean --force \
+    && claude --version | grep -F "${CLAUDE_CODE_VERSION}"
+USER ${USER_NAME}
+
 COPY --chmod=0644 sway-headless.conf /etc/sway/headless.conf
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/agents-entrypoint
 WORKDIR /var/home/${USER_NAME}
 # Claude Code updates come from rebuilding this image, never from the seats.
 COPY --chmod=0644 managed-settings.json /etc/claude-code/managed-settings.json
+# Lets `agents update` prune only this image's old builds.
+LABEL io.github.bemain.image=agents
 ENTRYPOINT ["/usr/local/bin/agents-entrypoint"]

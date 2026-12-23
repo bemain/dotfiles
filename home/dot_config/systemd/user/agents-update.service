@@ -1,0 +1,10 @@
+[Unit]
+Description=Rebuild the agents image with the newest Claude Code
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/agents update
+Nice=19
+IOSchedulingClass=idle

@@ -4,9 +4,25 @@
 #   agents tui        OpenRig dashboard only
 #   agents shell      a shell in the container
 #   agents <session>  one seat's terminal, e.g. agents dev-art@workshop
+#   agents update     rebuild the image with the newest Claude Code; used from the next restart
+
+update() {
+  version=$(curl -fsS https://registry.npmjs.org/-/package/@anthropic-ai/claude-code/dist-tags \
+    | sed -n 's/.*"latest":"\([^"]*\)".*/\1/p')
+  if [ -z "$version" ]; then
+    echo "agents: could not read the newest Claude Code version from npm" >&2
+    exit 1
+  fi
+  podman build -t localhost/agents:latest --build-arg "CLAUDE_CODE_VERSION=$version" \
+    "$HOME/.local/share/chezmoi/agents-container" || exit 1
+  podman image prune -f --filter label=io.github.bemain.image=agents
+  echo "Image has Claude Code $version. To use it now: systemctl --user restart agents"
+}
+
 case "${1:-}" in
   "")    exec podman exec -it agents herdr ;;
   tui)   exec podman exec -it agents rig tui ;;
   shell) exec podman exec -it agents zsh -l ;;
+  update) update ;;
   *)     exec podman exec -it agents tmux attach -t "$1" ;;
 esac
