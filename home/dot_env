@@ -49,3 +49,8 @@ fi
 
 # Bitwarden SSH agent
 export SSH_AUTH_SOCK="$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"
+
+# musbx: Play service account for local fastlane uploads
+if [ -f $HOME/.config/musbx/play-service-account.json ]; then
+	export MUSBX_PLAY_SERVICE_ACCOUNT=$HOME/.config/musbx/play-service-account.json
+fi
