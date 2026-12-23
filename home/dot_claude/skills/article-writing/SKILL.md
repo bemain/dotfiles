@@ -24,16 +24,9 @@ Do not duplicate a second style-analysis pass here unless the user explicitly as
 
 If no voice references are given, default to a sharp operator voice: concrete, unsentimental, useful.
 
-## Banned Patterns
+## Prose Standard
 
-Delete and rewrite any of these:
-- "In today's rapidly evolving landscape"
-- "game-changer", "cutting-edge", "revolutionary"
-- "here's why this matters" as a standalone bridge
-- fake vulnerability arcs
-- a closing question added only to juice engagement
-- biography padding that does not move the argument
-- generic AI throat-clearing that delays the point
+Every sentence should advance the argument with something concrete: a fact, mechanism, example or number from the source material. Open on the point, and end when it is made.
 
 ## Writing Process
 

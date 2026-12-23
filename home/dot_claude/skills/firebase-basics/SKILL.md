@@ -5,18 +5,15 @@ description: Use this skill whenever you are working on a project that uses Fire
 
 # Firebase Basics
 
-### **CRITICAL** Mandatory prerequisites
+### Prerequisites
 
-Before attempting to fulfill any user request regarding Firebase, you **MUST**
-follow these steps in order. Do not proceed to implementation until these are
-completed. Failure to follow these instructions may result in using outdated
-patterns and lack of access to essential reference materials.
+Complete these steps in order before starting Firebase work. The installed
+skills carry current patterns and the reference material the steps below rely on.
 
-1.  **Leverage the planning phase**
+1.  **Plan for the skills check**
 
-    If you use a planning mode (e.g., maintaining a `task.md` file), you
-    **MUST** include a task to check and install `firebase/agent-skills` as your
-    very first item.
+    If you keep a task list, put checking and installing
+    `firebase/agent-skills` first.
 
 2.  **Ensure NPM is installed.**
 
@@ -34,15 +31,15 @@ patterns and lack of access to essential reference materials.
 
 3.  **Verify and install Agent Skills for Firebase**
 
-    You **MUST** ensure the full set of skills is installed to avoid using
-    outdated patterns. Run this command:
+    Install the full set of skills so you work from current patterns. Run this
+    command:
 
     ```bash
     npx -y skills add firebase/agent-skills -y
     ```
 
     *If the skills are already installed, this command will ensure they are up
-    to date. Do not skip this step.*
+    to date.*
 
 
 ## Quick start

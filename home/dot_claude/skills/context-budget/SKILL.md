@@ -53,8 +53,8 @@ Sort every component into a bucket:
 
 Identify the following problem patterns:
 
-- **Bloated agent descriptions** — description >30 words in frontmatter loads into every Task tool invocation
-- **Heavy agents** — files >200 lines inflate Task tool context on every spawn
+- **Bloated agent descriptions** — description >30 words in frontmatter loads into the main context every session
+- **Heavy agents** — files >200 lines load into the subagent's own context on every spawn
 - **Redundant components** — skills that duplicate agent logic, rules that duplicate CLAUDE.md
 - **MCP over-subscription** — >10 servers, or servers wrapping CLI tools available for free
 - **CLAUDE.md bloat** — verbose explanations, outdated sections, instructions that should be rules
@@ -68,7 +68,7 @@ Context Budget Report
 ═══════════════════════════════════════
 
 Total estimated overhead: ~XX,XXX tokens
-Context model: Claude Sonnet (200K window)
+Context model: <session model> (<its context window>)
 Effective available context: ~XXX,XXX tokens (XX%)
 
 Component Breakdown:
@@ -123,6 +123,6 @@ Skill: Current overhead 33% → adding 5 servers (~50 tools) would add ~25,000 t
 
 - **Token estimation**: use `words × 1.3` for prose, `chars / 4` for code-heavy files
 - **MCP is the biggest lever**: each tool schema costs ~500 tokens; a 30-tool server costs more than all your skills combined
-- **Agent descriptions are loaded always**: even if the agent is never invoked, its description field is present in every Task tool context
+- **Agent descriptions are loaded always**: even if the agent is never invoked, its description field is present in the main context
 - **Verbose mode for debugging**: use when you need to pinpoint the exact files driving overhead, not for regular audits
 - **Audit after changes**: run after adding any agent, skill, or MCP server to catch creep early

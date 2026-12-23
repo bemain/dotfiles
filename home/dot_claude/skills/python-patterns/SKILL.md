@@ -135,5 +135,3 @@ Always chain with `raise ... from e` to preserve the traceback. Define a `class 
 - When writing function decorators, parameterised decorators, or class-based decorators, see [DECORATORS.md](DECORATORS.md).
 - When writing threaded I/O, multiprocessing CPU work, or `async/await` coroutines, see [ASYNC.md](ASYNC.md).
 - When setting up project layout, `pyproject.toml`, `__init__.py` exports, or running `black`/`ruff`/`mypy`/`bandit`, see [PACKAGING.md](PACKAGING.md).
-
-**Remember**: Python code should be readable, explicit, and follow the principle of least surprise. When in doubt, prioritise clarity over cleverness.

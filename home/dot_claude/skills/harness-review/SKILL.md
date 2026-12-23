@@ -1,6 +1,6 @@
 ---
 name: harness-review
-description: Convene a panel of reviewer agents to grade skills against writing-great-skills criteria and consolidate the verdicts into a single HTML report.
+description: Convene a panel of reviewer agents to grade skills against writing-for-agents criteria and consolidate the verdicts into a single HTML report.
 disable-model-invocation: true
 metadata:
   origin: AkzelchCC
@@ -8,9 +8,9 @@ metadata:
 
 # harness-review
 
-Convene a **panel** of parallel reviewer agents. Each panelist grades a slice of the skill inventory against the writing-great-skills rubric and returns a markdown report. The orchestrator then synthesizes every report into one HTML page.
+Convene a **panel** of parallel reviewer agents. Each panelist grades a slice of the skill inventory against the writing-for-agents rubric and returns a markdown report. The orchestrator then synthesizes every report into one HTML page.
 
-Use when auditing a non-trivial set of skills for design quality. For a single skill, read it yourself. For usage/freshness scans, use `/skill-stocktake`.
+Use when auditing a non-trivial set of skills for design quality. For a single skill, read it yourself.
 
 ## Steps
 
@@ -30,7 +30,7 @@ Enumerate every `SKILL.md` under review (default: every `SKILL.md` beneath `skil
 
 Launch one Agent per slice, **in parallel**, `subagent_type: general-purpose`, model: sonnet. Each brief must contain:
 
-- Instruction to invoke the Skill tool with `akzelchcc:writing-great-skills` and read its `GLOSSARY.md` before grading. If the Skill tool is unavailable, fall back to reading `skills/writing-great-skills/SKILL.md` and `skills/writing-great-skills/GLOSSARY.md`.
+- Instruction to invoke the Skill tool with `writing-for-agents` and read its `SKILL-MECHANICS.md` before grading. If the Skill tool is unavailable, fall back to reading `~/.claude/skills/writing-for-agents/SKILL.md` and the `SKILL-MECHANICS.md` beside it.
 - The slice's skill paths.
 - The rubric (see [Rubric](#rubric)) and the report format (see [Report format](#report-format)).
 - Output path: `WORKSPACE/<slice-name>.md`.

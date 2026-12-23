@@ -25,7 +25,7 @@ Do not use generic platform exemplars as source material.
 1. Gather 5 to 20 representative samples when available.
 2. Prefer recent material over old material unless the user says the older writing is more canonical.
 3. Separate "public launch voice" from "private working voice" if the source set clearly splits.
-4. If live X access is available, use `x-api` to pull recent original posts before drafting.
+4. If live X access is available, pull recent original posts before drafting.
 5. If site copy matters, include the current ECC landing page and repo/plugin framing.
 
 ## What to Extract
@@ -62,19 +62,9 @@ If the user wants Affaan / ECC voice and live sources are thin, start here unles
 - tone can be sharp, blunt, skeptical, or dry
 - transitions should feel earned, not smoothed over
 
-## Hard Bans
+## Fidelity
 
-Delete and rewrite any of these:
-
-- fake curiosity hooks
-- "not X, just Y"
-- "no fluff"
-- forced lowercase
-- LinkedIn thought-leader cadence
-- bait questions
-- "Excited to share"
-- generic founder-journey filler
-- corny parentheticals
+Take hooks, casing, asides and calls to action from the source set. If a phrase would fit any founder or brand account, replace it with something this author has said or a specific they would cite.
 
 ## Persistence Rules
 
@@ -86,9 +76,6 @@ Delete and rewrite any of these:
 
 Use this skill before or inside:
 
-- `content-engine`
-- `crosspost`
-- `lead-intelligence`
 - article or launch writing
 - cold or warm outbound across X, LinkedIn, and email
 

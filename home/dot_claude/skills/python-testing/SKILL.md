@@ -115,5 +115,3 @@ Register every custom marker in `pytest.ini`/`pyproject.toml` (the `--strict-mar
 - When running the same test against multiple inputs or backends with `@pytest.mark.parametrize` or parametrised fixtures, see [PARAMETRIZE.md](PARAMETRIZE.md).
 - When testing `async def` functions, coroutines, or async fixtures with `pytest-asyncio`, see [ASYNC.md](ASYNC.md).
 - When configuring `pytest.ini` / `pyproject.toml`, choosing `pytest` CLI flags, setting up coverage reporting, or organising the `tests/` tree, see [COVERAGE.md](COVERAGE.md).
-
-**Remember**: Tests are code too. Keep them clean, readable, and maintainable. Good tests catch bugs; great tests prevent them.
