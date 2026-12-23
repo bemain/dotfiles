@@ -1,6 +1,6 @@
 # The `agents` container: every tool the seats use is pinned here. Configuration comes from
 # benjamin's chezmoi folder (mounted read-only); agent state lives in the agents-home volume.
-FROM registry.fedoraproject.org/fedora:latest
+FROM registry.fedoraproject.org/fedora:45
 
 ARG USER_NAME=agardh
 ARG USER_UID=1000
@@ -16,7 +16,7 @@ RUN dnf -y install \
       git gh openssh-clients rsync curl wget2-wget unzip zip xz zstd pigz tar bzip2 \
       tmux ncurses ncurses-compat-libs neovim nano jq yq ripgrep chezmoi \
       nodejs nodejs-npm python3 python3-pip uv golang \
-      java-21-openjdk-devel android-tools \
+      android-tools adoptium-temurin-java-repository \
       clang cmake ninja-build pkgconf-pkg-config gcc-c++ gtk3-devel mesa-libGLU \
       ImageMagick poppler-utils \
       sway grim mesa-dri-drivers mesa-vulkan-drivers vulkan-loader mesa-libGL mesa-libEGL \
@@ -24,6 +24,13 @@ RUN dnf -y install \
       glibc-langpack-en libcap \
     && dnf clean all \
     && setcap -r /usr/bin/sway
+
+# Fedora has no OpenJDK 21 package, and projects on Gradle 8.12 cannot run on Java 25.
+# The link keeps the JAVA_HOME that seat shells read from the home volume.
+RUN dnf -y install --enablerepo='*adoptium*' temurin-21-jdk \
+    && dnf clean all \
+    && ln -s temurin-21-jdk /usr/lib/jvm/java-21-openjdk \
+    && /usr/lib/jvm/java-21-openjdk/bin/javac -version
 
 RUN useradd --uid "${USER_UID}" --home-dir "/var/home/${USER_NAME}" --no-create-home \
       --shell /bin/zsh "${USER_NAME}" \
