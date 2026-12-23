@@ -1,0 +1,25 @@
+# Container git config: HTTPS through gh's token, no SSH agent, commits signed with the agents key.
+[user]
+	name = bemain
+	email = benjamin.agardh@gmail.com
+[credential "https://github.com"]
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = !gh auth git-credential
+[init]
+	defaultBranch = main
+[push]
+	default = current
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
+[user]
+	signingkey = ~/.ssh/agents-signing.pub
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+	insteadOf = ssh://git@github.com/

@@ -1,0 +1,14 @@
+# Container tool locations. OpenRig starts seat panes with a reduced environment, so the
+# image's ENV does not reach seat shells; Claude's shell commands read this file instead.
+export GODOT=/usr/local/bin/godot
+export ANDROID_HOME=/opt/android-sdk
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+export DISABLE_AUTOUPDATER=1
+export XDG_RUNTIME_DIR=/tmp/xdg-runtime
+export WAYLAND_DISPLAY=wayland-agents
+case ":$PATH:" in *:/usr/local/flutter/bin:*) ;; *) export PATH="/usr/local/flutter/bin:/opt/android-sdk/platform-tools:$PATH" ;; esac
+# Many repositories in ~/Development set benjamin's Bitwarden key as user.signingkey; environment
+# config outranks repository config, so agents always sign with their own key.
+export GIT_CONFIG_COUNT=1
+export GIT_CONFIG_KEY_0=user.signingkey
+export GIT_CONFIG_VALUE_0="$HOME/.ssh/agents-signing.pub"

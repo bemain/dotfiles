@@ -45,22 +45,4 @@ FLUTTER_ARCHIVE="$(curl -fsSL "$FLUTTER_BASE_URL/releases_linux.json" \
     | yq -r '.current_release.stable as $h | .releases[] | select(.hash == $h) | .archive')"
 curl -fsSL "$FLUTTER_BASE_URL/$FLUTTER_ARCHIVE" | sudo tar -xJf - -C /usr/local/
 
-# OpenRig CLI. It lives in the shared home (~/.local), so it usually survives a
-# rebuild; reinstall the same version when it is missing or no longer runs on
-# this container's Node. Hooks run as root, so install as the home's owner.
-OWNER="$(stat -c %U "$HOME")"
-as_owner() {
-    if [ "$(id -un)" = "$OWNER" ]; then
-        env PATH="$HOME/.local/bin:$PATH" "$@"
-    else
-        sudo -u "$OWNER" env HOME="$HOME" PATH="$HOME/.local/bin:$PATH" "$@"
-    fi
-}
-OPENRIG_PKG="$HOME/.local/lib/node_modules/@openrig/cli/package.json"
-if ! as_owner rig --version >/dev/null 2>&1; then
-    OPENRIG_VERSION="$(yq -r '.version // "latest"' "$OPENRIG_PKG" 2>/dev/null || echo latest)"
-    as_owner npm install -g --prefix "$HOME/.local" "@openrig/cli@$OPENRIG_VERSION"
-fi
-as_owner rig --version
-
 sudo touch "$MARKER"

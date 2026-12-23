@@ -1,0 +1,8 @@
+# Container shell for agent seats: history and completion, none of the host's agent or desktop setup.
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt extended_history share_history hist_ignore_dups hist_ignore_space
+autoload -Uz compinit && compinit
+bindkey -e
+PROMPT='[agents] %~ %# '

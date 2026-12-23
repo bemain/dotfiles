@@ -1,0 +1,26 @@
+# Quadlet unit for the agents container; installed at ~/.config/containers/systemd/agents.container.
+[Unit]
+Description=OpenRig agents container
+
+[Container]
+ContainerName=agents
+HostName=agents
+Image=localhost/agents:latest
+UserNS=keep-id
+RunInit=true
+StopTimeout=30
+Volume=agents-home:/var/home/agardh
+# Shared label (:z) so other containers that mount project folders keep working.
+Volume=/var/home/agardh/Development:/var/home/agardh/Development:z
+# benjamin's dotfiles, read-only: the entrypoint applies ~/.claude from here on start.
+Volume=/var/home/agardh/.local/share/chezmoi:/var/home/agardh/.local/share/chezmoi:ro,z
+# GPU rendering for Godot and Blender without a display.
+AddDevice=/dev/dri/renderD128
+PodmanArgs=--memory=16g --memory-swap=16g
+
+[Service]
+Restart=on-failure
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

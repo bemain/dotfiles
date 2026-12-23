@@ -1,0 +1,83 @@
+# The `agents` container: every tool the seats use is pinned here. Configuration comes from
+# benjamin's chezmoi folder (mounted read-only); agent state lives in the agents-home volume.
+FROM registry.fedoraproject.org/fedora:latest
+
+ARG USER_NAME=agardh
+ARG USER_UID=1000
+ARG CLAUDE_CODE_VERSION=2.1.353
+ARG OPENRIG_VERSION=0.7.16
+ARG HERDR_VERSION=0.9.5
+ARG FLUTTER_VERSION=3.50.1
+ARG GODOT_VERSION=4.6.2
+ARG BLENDER_VERSION=5.3.1
+ARG ANDROID_CMDLINE_TOOLS=17093898
+
+RUN dnf -y install \
+      bash zsh sudo which less file procps-ng hostname iproute lsof time tree \
+      git gh openssh-clients rsync curl wget2-wget unzip zip xz zstd pigz tar bzip2 \
+      tmux ncurses ncurses-compat-libs neovim nano jq yq ripgrep chezmoi \
+      nodejs nodejs-npm python3 python3-pip uv golang \
+      java-21-openjdk-devel android-tools \
+      clang cmake ninja-build pkgconf-pkg-config gcc-c++ gtk3-devel mesa-libGLU \
+      ImageMagick poppler-utils \
+      sway grim mesa-dri-drivers mesa-vulkan-drivers vulkan-loader mesa-libGL mesa-libEGL \
+      libxkbcommon libXi libXxf86vm libXfixes libXrender libSM libdecor fontconfig dejavu-sans-fonts \
+      glibc-langpack-en libcap \
+    && dnf clean all \
+    && setcap -r /usr/bin/sway
+
+RUN useradd --uid "${USER_UID}" --home-dir "/var/home/${USER_NAME}" --no-create-home \
+      --shell /bin/zsh "${USER_NAME}" \
+    && echo "${USER_NAME} ALL=(ALL) NOPASSWD: ALL" > "/etc/sudoers.d/${USER_NAME}" \
+    && chmod 0440 "/etc/sudoers.d/${USER_NAME}"
+
+RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" "@openrig/cli@${OPENRIG_VERSION}" \
+    && npm cache clean --force
+
+RUN curl -fsSLo /usr/local/bin/herdr \
+      "https://github.com/herdrdev/herdr/releases/download/v${HERDR_VERSION}/herdr-linux-x86_64" \
+    && chmod 0755 /usr/local/bin/herdr
+
+RUN git clone --depth 1 --branch "${FLUTTER_VERSION}" https://github.com/flutter/flutter.git /usr/local/flutter \
+    && chown -R "${USER_UID}:${USER_UID}" /usr/local/flutter
+
+RUN curl -fsSLo /tmp/godot.zip \
+      "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" \
+    && unzip -q /tmp/godot.zip -d /opt/godot && rm /tmp/godot.zip \
+    && ln -s "/opt/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+
+RUN curl -fsSL "https://download.blender.org/release/Blender${BLENDER_VERSION%.*}/blender-${BLENDER_VERSION}-linux-x64.tar.xz" \
+      | tar -xJ -C /opt \
+    && ln -s "/opt/blender-${BLENDER_VERSION}-linux-x64/blender" /usr/local/bin/blender
+
+ENV ANDROID_HOME=/opt/android-sdk
+RUN curl -fsSLo /tmp/clt.zip \
+      "https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CMDLINE_TOOLS}_latest.zip" \
+    && mkdir -p "${ANDROID_HOME}/cmdline-tools" \
+    && unzip -q /tmp/clt.zip -d "${ANDROID_HOME}/cmdline-tools" && rm /tmp/clt.zip \
+    && mv "${ANDROID_HOME}/cmdline-tools/cmdline-tools" "${ANDROID_HOME}/cmdline-tools/latest" \
+    && yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null \
+    && "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install \
+      "platform-tools" "platforms;android-33" "platforms;android-34" "platforms;android-35" "platforms;android-36" \
+      "build-tools;35.0.0" "build-tools;36.0.0" "build-tools;36.1.0" \
+      "ndk;27.0.12077973" "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null \
+    && chown -R "${USER_UID}:${USER_UID}" "${ANDROID_HOME}"
+
+ENV PATH="/usr/local/flutter/bin:/opt/android-sdk/platform-tools:${PATH}" \
+    JAVA_HOME=/usr/lib/jvm/java-21-openjdk \
+    GODOT=/usr/local/bin/godot \
+    DISABLE_AUTOUPDATER=1 \
+    XDG_RUNTIME_DIR=/tmp/xdg-runtime \
+    WAYLAND_DISPLAY=wayland-agents \
+    LANG=en_US.UTF-8
+
+USER ${USER_NAME}
+# A scratch HOME: the real home is the agents-home volume, which hides anything written here.
+RUN export HOME=/tmp/flutter-build-home && flutter precache --linux --android >/dev/null \
+    && flutter --version >/dev/null && rm -rf /tmp/flutter-build-home
+COPY --chmod=0644 sway-headless.conf /etc/sway/headless.conf
+COPY --chmod=0755 entrypoint.sh /usr/local/bin/agents-entrypoint
+WORKDIR /var/home/${USER_NAME}
+# Claude Code updates come from rebuilding this image, never from the seats.
+COPY --chmod=0644 managed-settings.json /etc/claude-code/managed-settings.json
+ENTRYPOINT ["/usr/local/bin/agents-entrypoint"]

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Opens the agents' herdr view (operator, dashboard, advisor) in the `agents` container.
+#   agents            herdr view
+#   agents tui        OpenRig dashboard only
+#   agents shell      a shell in the container
+#   agents <session>  one seat's terminal, e.g. agents dev-art@workshop
+case "${1:-}" in
+  "")    exec podman exec -it agents herdr ;;
+  tui)   exec podman exec -it agents rig tui ;;
+  shell) exec podman exec -it agents zsh -l ;;
+  *)     exec podman exec -it agents tmux attach -t "$1" ;;
+esac
