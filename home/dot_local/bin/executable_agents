@@ -19,8 +19,28 @@ update() {
   echo "Image has Claude Code $version. To use it now: systemctl --user restart agents"
 }
 
+# Copies made in herdr land in the container's own clipboard, and Ptyxis ignores clipboard
+# writes from terminal programs. This passes copied text to the desktop, never the other way.
+herdr_view() {
+  if ! command -v wl-copy >/dev/null; then
+    echo "agents: wl-copy is missing on the host, so copying from herdr will not reach the clipboard" >&2
+    sleep 3
+    exec podman exec -it agents herdr
+  fi
+  relay="agents-clipboard-$$"
+  # Cleared first, so opening the view does not replace the desktop clipboard with an old copy.
+  podman exec agents wl-copy --clear
+  podman exec agents wl-paste --type text --watch \
+    sh -c 'test "$CLIPBOARD_STATE" = data && { base64 -w0; echo; }' "$relay" 2>/dev/null \
+    | while IFS= read -r copied; do printf '%s' "$copied" | base64 -d | wl-copy 2>/dev/null; done &
+  trap 'podman exec agents pkill -f "$relay"' EXIT
+  trap 'exit 129' HUP
+  trap 'exit 143' TERM
+  podman exec -it agents herdr
+}
+
 case "${1:-}" in
-  "")    exec podman exec -it agents herdr ;;
+  "")    herdr_view ;;
   tui)   exec podman exec -it agents rig tui ;;
   shell) exec podman exec -it agents zsh -l ;;
   update) update ;;
